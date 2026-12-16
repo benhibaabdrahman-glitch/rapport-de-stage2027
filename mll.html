@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Stagiaires OFPPT - Suivi Journalier</title>
+    <style>
+        :root {
+            --ofppt-blue: #004a99;
+            --ofppt-green: #009640;
+            --bg-gray: #f0f2f5;
+            --card-bg: #ffffff;
+            --text-dark: #1c1e21;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--ofppt-blue), #003366);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
+        .badge-ofppt {
+            background-color: var(--ofppt-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        /* Form Card */
+        .post-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            margin-bottom: 25px;
+        }
+
+        .post-box h2 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: var(--ofppt-blue);
+            border-bottom: 2px solid var(--bg-gray);
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccd0d5;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        button {
+            background-color: var(--ofppt-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #003366;
+        }
+
+        .btn-export {
+            background-color: var(--ofppt-green);
+            font-size: 0.85rem;
+        }
+
+        .btn-export:hover {
+            background-color: #007a33;
+        }
+
+        /* Feed Section */
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .filter-input {
+            width: 250px;
+            padding: 7px 12px;
+        }
+
+        .post-card {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            border-left: 5px solid var(--ofppt-blue);
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .author-info {
+            font-weight: bold;
+            color: var(--ofppt-blue);
+            font-size: 1.05rem;
+        }
+
+        .group-tag {
+            background: #e7f3ff;
+            color: var(--ofppt-blue);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .post-date {
+            font-size: 0.8rem;
+            color: #65676b;
+        }
+
+        .post-content {
+            line-height: 1.5;
+            white-space: pre-line;
+            margin-bottom: 10px;
+        }
+
+        .post-status {
+            display: inline-block;
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: #f0f2f5;
+            color: #4b4f56;
+        }
+
+        .delete-btn {
+            background: none;
+            color: #dc3545;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .delete-btn:hover {
+            background: #ffe6e6;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📋 Suivi Journalier - Stagiaires</h1>
+    <span class="badge-ofppt">OFPPT Space</span>
+</header>
+
+<div class="container">
+    <!-- Formulaire de partage -->
+    <div class="post-box">
+        <h2>✍️ Partager l'activité du jour</h2>
+        <div class="form-row">
+            <input type="text" id="stagiaireName" placeholder="Nom et Prénom du stagiaire..." required>
+            <input type="text" id="stagiaireGroup" placeholder="Filière / Groupe (ex: TSDI 201)..." required>
+        </div>
+        <div class="form-row">
+            <select id="activityType">
+                <option value="Cours / Théorie">📚 Cours / Théorie</option>
+                <option value="Atelier / Pratique">🛠️ Atelier / Travaux Pratiques</option>
+                <option value="Stage en entreprise">🏢 Stage en entreprise</option>
+                <option value="Projet / PFE">💻 Projet de fin de formation</option>
+            </select>
+        </div>
+        <textarea id="activityDetails" placeholder="Chno derti lyoum? (Les tâches réalisées, les difficultés, les remarques...)"></textarea>
+        
+        <div class="btn-group">
+            <button onclick="ajouterPost()">Publier le rapport</button>
+            <button class="btn-export" onclick="exporterDonnees()">📥 Télécharger tout (Excel/CSV)</button>
+        </div>
+    </div>
+
+    <!-- Fil d'actualité -->
+    <div class="feed-header">
+        <h3>📰 Dernières activités partagées (<span id="postCount">0</span>)</h3>
+        <input type="text" class="filter-input" id="searchInput" onkeyup="afficherPosts()" placeholder="🔍 Filtrer par nom ou groupe...">
+    </div>
+
+    <div id="feedContainer"></div>
+</div>
+
+<script>
+    // Charger les données sauvegardées ou initialiser un exemple
+    let posts = JSON.parse(localStorage.getItem('ofppt_posts')) || [
+        {
+            id: 1,
+            name: "Yassine Alami",
+            group: "Maintenance Plasturgie",
+            type: "Atelier / Pratique",
+            details: "Diagnostic d'une panne hydraulique sur la presse à injection et vérification des capteurs de fin de course.",
+            date: new Date().toLocaleDateString('fr-FR') + " à " + new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'})
+        }
+    ];
+
+    function sauvegarder() {
+        localStorage.setItem('ofppt_posts', JSON.stringify(posts));
+    }
+
+    function ajouterPost() {
+        const name = document.getElementById('stagiaireName').value.trim();
+        const group = document.getElementById('stagiaireGroup').value.trim();
+        const type = document.getElementById('activityType').value;
+        const details = document.getElementById('activityDetails').value.trim();
+
+        if (!name || !group || !details) {
+            alert("3afak 3emmer kاع les champs (Smiya, Groupe, o chno derti lyoum)!");
+            return;
+        }
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('fr-FR') + " à " + now.toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'});
+
+        const newPost = {
+            id: Date.now(),
+            name: name,
+            group: group,
+            type: type,
+            details: details,
+            date: dateStr
+        };
+
+        posts.unshift(newPost); // Ajouter en haut de la liste
+        sauvegarder();
+        afficherPosts();
+
+        // Vider uniquement le texte de l'activité
+        document.getElementById('activityDetails').value = "";
+    }
+
+    function supprimerPost(id) {
+        if(confirm("Bghiti tmsse7 had l'publication?")) {
+            posts = posts.filter(p => p.id !== id);
+            sauvegarder();
+            afficherPosts();
+        }
+    }
+
+    function afficherPosts() {
+        const container = document.getElementById('feedContainer');
+        const filter = document.getElementById('searchInput').value.toLowerCase();
+        container.innerHTML = "";
+
+        const filteredPosts = posts.filter(p => 
+            p.name.toLowerCase().includes(filter) || 
+            p.group.toLowerCase().includes(filter) ||
+            p.details.toLowerCase().includes(filter)
+        );
+
+        document.getElementById('postCount').innerText = filteredPosts.length;
+
+        if (filteredPosts.length === 0) {
+            container.innerHTML = "<p style='text-align:center; color:#666;'>Aucun rapport trouvé.</p>";
+            return;
+        }
+
+        filteredPosts.forEach(post => {
+            const card = document.createElement('div');
+            card.className = 'post-card';
+            card.innerHTML = `
+                <div class="post-meta">
+                    <div>
+                        <span class="author-info">${post.name}</span>
+                        <span class="group-tag">${post.group}</span>
+                    </div>
+                    <div>
+                        <span class="post-date">${post.date}</span>
+                        <button class="delete-btn" onclick="supprimerPost(${post.id})">✖</button>
+                    </div>
+                </div>
+                <div class="post-content">${post.details}</div>
+                <span class="post-status">${post.type}</span>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function exporterDonnees() {
+        if (posts.length === 0) {
+            alert("Makayn ta chi donnée bach t-exportiha.");
+            return;
+        }
+        let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+        csvContent += "Date;Nom Stagiaire;Groupe;Type Activite;Details\n";
+
+        posts.forEach(p => {
+            let cleanDetails = p.details.replace(/(\r\n|\n|\r)/gm, " ").replace(/;/g, ",");
+            csvContent += `${p.date};${p.name};${p.group};${p.type};${cleanDetails}\n`;
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "Rapport_Stagiaires_OFPPT.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // Affichage initial
+    afficherPosts();
+</script>
+
+</body>
+</html>
